@@ -407,3 +407,20 @@ h2.year {
     margin-bottom: 1rem;
   }
 }
+
+/* Markdown-block pages (e.g. PhD Fellows): same header and intro style as other pages */
+.home-section.wg-markdown {
+  .section-heading h1 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .container > .row > .col-12:not(.section-heading) > p:first-child {
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #5f6b76;
+  }
+}
