@@ -12,7 +12,6 @@ sections:
       image:
         filename: icon.png
       text: |
-        <br>
         The MDSR Lab is a group of researchers committed to solving hard problems in the broad area of digital media and marketing. The group develops cutting-edge machine learning approaches for important use cases including content understanding and generation, behavior modeling, and human-computer interaction.
         
   # - block: markdown
@@ -49,7 +48,7 @@ sections:
 
   - block: research-recent
     content:
-      title: Research
+      title: Publications
       text: ""
       count: 5
       archive:

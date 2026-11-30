@@ -6,6 +6,40 @@
   padding-top: 2.5rem;
 }
 
+/* Homepage hero: compact, text-led layout with a small logo */
+.wg-hero {
+  padding: 2rem 0;
+}
+.hero-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 46rem;
+}
+.wg-hero .hero-lead br {
+  display: none;
+}
+.wg-hero .row {
+  align-items: center;
+}
+.wg-hero .row > .hero-media {
+  height: auto;
+}
+@media (min-width: 768px) {
+  .wg-hero .row > .col-md-6:first-child {
+    flex: 0 0 72%;
+    max-width: 72%;
+  }
+  .wg-hero .row > .hero-media {
+    flex: 0 0 28%;
+    max-width: 28%;
+  }
+}
+
 /* Shared citation layout for research and impact (homepage + /research/ + /impact/) */
 .pub-list-item.view-citation {
   display: flex;
