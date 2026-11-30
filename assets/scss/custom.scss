@@ -119,7 +119,7 @@ $cite-border: #e6e9ed;
   padding: 1.25rem 0;
   margin: 0;
   border-bottom: 1px solid $cite-border;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 
   /* Thumbnail column: fixed size so rows line up */
@@ -163,7 +163,7 @@ $cite-border: #e6e9ed;
   /* Authors, venue, date: one quiet secondary style, links included */
   .cite-meta {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 400;
     color: $cite-muted;
 
@@ -181,7 +181,7 @@ $cite-border: #e6e9ed;
 
   /* Summary text (impact items) */
   .article-style {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: #3d464d;
     margin-top: 0.4rem;
