@@ -7,7 +7,7 @@ main:
 #  - name: Tour
 #    url: tour
 #    weight: 10
-  - name: Impact
+  - name: Product Impact
     url: impact
     weight: 20
   - name: Publications

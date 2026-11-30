@@ -1,5 +1,5 @@
 ---
-title: Impact
+title: Product Impact
 summary: "Real-world AI impact from Adobe's MDSR Lab — Adobe Sneaks demos, deployed machine learning systems, and research-driven innovations in creative and marketing products."
 
 # Listing view

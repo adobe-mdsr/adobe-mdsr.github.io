@@ -36,7 +36,7 @@ sections:
 
   - block: collection
     content:
-      title: Impact
+      title: Product Impact
       text: ""
       count: 5
       filters:
