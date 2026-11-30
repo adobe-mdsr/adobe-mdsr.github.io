@@ -8,6 +8,20 @@
   <h1>{{ i18n "page_not_found" | default "Page not found" }}</h1>
   <p>The requested person is not a current lab member. Profiles are only available for researchers and career page members.</p>
 </div>
+{{ else if eq (path.Base .File.Dir) "careers" }}
+
+{{/* Careers: plain page styled like Product Impact / Publications rather than a profile card. */}}
+<div class="universal-wrapper careers-page">
+  <div class="news-header mb-4">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.role }}<div class="article-style">{{ . }}</div>{{ end }}
+  </div>
+
+  <div class="article-style">
+    {{ .Content }}
+  </div>
+</div>
+
 {{ else }}
 
 {{/* Show the About block if an account exists for this user. */}}
@@ -25,8 +39,10 @@
       <h3>{{ i18n "user_profile_latest" | default "Latest" }}</h3>
       <ul>
         {{ range $query }}
+        {{ $paper := . }}
         <li>
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with or .Params.publication_short .Params.publication }}<span class="text-muted">&mdash; {{ . | markdownify }}{{ with $paper.Date }} {{ .Format "2006" }}{{ end }}</span>{{ end }}
         </li>
         {{ end }}
       </ul>

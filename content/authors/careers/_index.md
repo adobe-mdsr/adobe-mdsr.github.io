@@ -40,7 +40,7 @@ user_groups:
   - Careers
 ---
 
-# Research Scientists, Associates, and Interns
+## Join MDSR
 We are looking to recruit research scientists, research associates, and interns with backgrounds in:
 - Natural Language Processing
 - Computer Vision
