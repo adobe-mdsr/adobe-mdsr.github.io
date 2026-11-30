@@ -55,6 +55,57 @@
   font-size: 1rem;
 }
 
+/* Homepage: Impact and Publications side by side (stacked on narrow screens) */
+@media (min-width: 992px) {
+  .page-body:has(> #section-collection) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    > #section-hero {
+      grid-column: 1 / -1;
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .section-heading {
+      text-align: left !important;
+      align-items: flex-start !important;
+      margin-bottom: 0.5rem !important;
+    }
+
+    > #section-collection,
+    > #section-research-recent {
+      background: transparent;
+      padding: 1.5rem 0 2.5rem;
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .pub-list-item.view-citation {
+      gap: 1.25rem;
+
+      > div:first-child {
+        flex: 0 0 130px;
+
+        img {
+          width: 130px;
+          height: 98px;
+        }
+      }
+    }
+  }
+}
+
 /* Shared citation layout for research and impact (homepage + /research/ + /impact/) */
 $cite-text: #212529;
 $cite-muted: #5f6b76;
