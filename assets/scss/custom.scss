@@ -25,18 +25,30 @@
 }
 .wg-hero .row {
   align-items: center;
+  margin-left: 0;
+  margin-right: 0;
+}
+.wg-hero .row > .hero-media img {
+  margin: 0;
 }
 .wg-hero .row > .hero-media {
   height: auto;
 }
 @media (min-width: 768px) {
-  .wg-hero .row > .col-md-6:first-child {
-    flex: 0 0 72%;
-    max-width: 72%;
-  }
+  /* Logo on the left (same width as list thumbnails), text fills the rest */
   .wg-hero .row > .hero-media {
-    flex: 0 0 28%;
-    max-width: 28%;
+    order: -1;
+    flex: 0 0 100px;
+    max-width: 100px;
+    justify-content: flex-start;
+    margin: 0 1.25rem 0 0 !important;
+    padding: 0;
+  }
+  .wg-hero .row > .col-md-6:first-child {
+    flex: 1;
+    padding: 0;
+    max-width: none;
+    min-width: 0;
   }
 }
 
