@@ -1,5 +1,5 @@
 ---
-title: Research
+title: Publications
 summary: "AI and machine learning research from Adobe's Media and Data Science Research (MDSR) Lab — published at NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, and more."
 
 # Listing view

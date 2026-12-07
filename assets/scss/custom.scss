@@ -6,20 +6,144 @@
   padding-top: 2.5rem;
 }
 
+/* Homepage hero: compact, text-led layout with a small logo */
+.wg-hero {
+  padding: 2rem 0;
+}
+.hero-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 46rem;
+}
+.wg-hero .hero-lead br {
+  display: none;
+}
+.wg-hero .row {
+  align-items: center;
+  margin-left: 0;
+  margin-right: 0;
+}
+.wg-hero .row > .hero-media img {
+  margin: 0;
+}
+.wg-hero .row > .hero-media {
+  height: auto;
+}
+@media (min-width: 768px) {
+  /* Logo on the left (same width as list thumbnails), text fills the rest */
+  .wg-hero .row > .hero-media {
+    order: -1;
+    flex: 0 0 100px;
+    max-width: 100px;
+    justify-content: flex-start;
+    margin: 0 1.25rem 0 0 !important;
+    padding: 0;
+  }
+  .wg-hero .row > .col-md-6:first-child {
+    flex: 1;
+    padding: 0;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* Homepage sections: same content width and heading style as the Impact/Publications pages */
+.home-section .container,
+.home-section .container-xl {
+  max-width: 1000px;
+}
+.home-section .section-heading h1,
+.home-section .section-heading h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.home-section .section-heading p {
+  font-size: 1rem;
+}
+
+/* Homepage: Impact and Publications side by side (stacked on narrow screens) */
+@media (min-width: 992px) {
+  .page-body:has(> #section-collection) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    > #section-hero {
+      grid-column: 1 / -1;
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .section-heading {
+      text-align: left !important;
+      align-items: flex-start !important;
+      margin-bottom: 0.5rem !important;
+    }
+
+    > #section-collection,
+    > #section-research-recent {
+      background: transparent;
+      padding: 1.5rem 0 2.5rem;
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .pub-list-item.view-citation {
+      gap: 1.25rem;
+
+      > div:first-child {
+        flex: 0 0 100px;
+
+        img {
+          width: 100px;
+          height: 75px;
+        }
+      }
+    }
+  }
+}
+
 /* Shared citation layout for research and impact (homepage + /research/ + /impact/) */
+$cite-text: #212529;
+$cite-muted: #5f6b76;
+$cite-accent: #0b5ed7;
+$cite-border: #e6e9ed;
+
 .pub-list-item.view-citation {
   display: flex;
-  margin-bottom: 2rem;
-  gap: 2rem;
-  font-size: 0.95rem;
+  gap: 1.75rem;
+  align-items: flex-start;
+  padding: 1.25rem 0;
+  margin: 0;
+  border-bottom: 1px solid $cite-border;
+  font-size: 0.875rem;
+  line-height: 1.55;
 
-  /* Thumbnail column */
+  /* Thumbnail column: fixed size so rows line up */
   > div:first-child {
-    flex: 0 0 200px;
+    flex: 0 0 180px;
 
     img {
-      width: 100%;
-      height: auto;
+      display: block;
+      width: 180px;
+      height: 135px;
+      object-fit: cover;
+      border: 1px solid $cite-border;
       border-radius: 4px;
     }
   }
@@ -27,40 +151,109 @@
   /* Content column */
   > div:last-child {
     flex: 1;
+    min-width: 0;
   }
 
-  /* Title: more prominent than authors */
+  /* Title: the only emphasised element */
   .article-title {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    line-height: 1.35;
+    margin: 0 0 0.3rem;
   }
 
   .article-title a {
-    color: #007bff;
+    color: $cite-text;
     text-decoration: none;
   }
 
   .article-title a:hover {
-    color: #0056b3;
-    text-decoration: underline;
+    color: $cite-accent;
+    text-decoration: none;
   }
 
-  /* Authors, venue, date: consistent secondary style */
+  /* Authors, venue, date: one quiet secondary style, links included */
   .cite-meta {
-    font-size: 0.9rem;
+    display: block;
+    font-size: 0.875rem;
     font-weight: 400;
-    color: #6c757d;
+    color: $cite-muted;
 
     a {
-      color: #007bff;
+      color: inherit;
       font-weight: 400;
+      text-decoration: none;
 
       &:hover {
-        color: #0056b3;
+        color: $cite-accent;
         text-decoration: underline;
       }
     }
+  }
+
+  /* Summary text (impact items) */
+  .article-style {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #3d464d;
+    margin-top: 0.4rem;
+  }
+
+  /* Link buttons (PDF, Cite, ...) */
+  .btn-links {
+    margin-top: 0.6rem;
+
+    .btn {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      margin: 0 0.35rem 0.25rem 0;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .pub-list-item.view-citation {
+    flex-direction: column;
+    gap: 0.75rem;
+
+    > div:first-child {
+      flex: none;
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+}
+
+/* Year headings on the Publications page */
+h2.year {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: $cite-text;
+  margin: 2.25rem 0 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid $cite-text;
+}
+
+/* Page headers for Impact and Publications */
+.news-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .article-style {
+    font-size: 1rem;
+    color: $cite-muted;
+    max-width: 46rem;
+    margin: 0 auto;
   }
 }
 
@@ -166,11 +359,6 @@
     text-align: center;
     margin-bottom: 2rem;
     
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
   }
   
   .news-list {
@@ -193,3 +381,46 @@
     }
   }
 } 
+
+/* Careers page */
+.careers-page {
+  .article-style {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .news-header .article-style {
+    font-size: 1rem;
+    color: #5f6b76;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 2rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $cite-border;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Markdown-block pages (e.g. PhD Fellows): same header and intro style as other pages */
+.home-section.wg-markdown {
+  .section-heading h1 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .container > .row > .col-12:not(.section-heading) > p:first-child {
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #5f6b76;
+  }
+}

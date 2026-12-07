@@ -5,9 +5,12 @@
 <div class="universal-wrapper">
   <div class="row">
     <div class="col-lg-12">
-      {{ with .Content }}
-      <div class="article-style">{{ . }}</div>
-      {{ end }}
+      <div class="news-header">
+        <h1>{{ .Title }}</h1>
+        {{ with .Content }}
+        <div class="article-style">{{ . }}</div>
+        {{ end }}
+      </div>
 
       {{/* Group publications by year */}}
       {{ $pages := where site.RegularPages "Type" "research" }}
