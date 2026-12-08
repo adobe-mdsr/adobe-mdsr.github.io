@@ -4,7 +4,9 @@ date: 2026-12-01
 
 authors:
 - Karan Gupta
+- Aditya Basu
 - Sumit Bhatia
+- Nikaash Puri
 
 publishDate: "2026-12-01T00:00:00Z"
 ---
