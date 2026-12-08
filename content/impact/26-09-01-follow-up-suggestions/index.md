@@ -5,7 +5,6 @@ date: 2026-09-01
 authors:
 - Kowndinya Renduchintala
 - Sohan Patnaik
-- Milan Aggarwal
 - Sumit Bhatia
 
 publishDate: "2026-09-01T00:00:00Z"
